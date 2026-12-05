@@ -37,6 +37,7 @@ import com.application.scamsense.ui.Ui.components.PulsingShield
 import com.application.scamsense.ui.Ui.components.SoftButton
 import com.application.scamsense.ui.Ui.components.StaggeredEntrance
 import com.application.scamsense.ui.theme.Mint
+import com.application.scamsense.SetupChecklist
 
 @Composable
 fun HomeScreen(
@@ -53,6 +54,7 @@ fun HomeScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
+
     ) {
         StaggeredEntrance(0) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -73,6 +75,10 @@ fun HomeScreen(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 MonitoringChip(vm.monitoringEnabled)
             }
+        }
+
+        StaggeredEntrance(index = 2){
+            SetupChecklist(modifier = Modifier.padding(16.dp))
         }
 
         StaggeredEntrance(2) {
