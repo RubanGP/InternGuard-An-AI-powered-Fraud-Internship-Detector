@@ -1,12 +1,13 @@
 package com.application.scamsense.ui.Ui
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Flag
@@ -22,10 +23,11 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -49,10 +51,25 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
 
 private const val RESULT = "result"
 
+/**
+ * openResultId: set when the user taps an alert. The app then shows that alert's result screen.
+ * onResultOpened: called once it has been handled, so it is not opened again.
+ */
 @Composable
-fun ScamSenseApp(vm: AppViewModel = viewModel()) {
+fun ScamSenseApp(
+    vm: AppViewModel = viewModel(),
+    openResultId: Long? = null,
+    onResultOpened: () -> Unit = {}
+) {
     val nav = rememberNavController()
     val route = nav.currentBackStackEntryAsState().value?.destination?.route
+
+    LaunchedEffect(openResultId) {
+        if (openResultId != null) {
+            if (vm.openFromAlert(openResultId)) nav.navigate(RESULT) { launchSingleTop = true }
+            onResultOpened()
+        }
+    }
 
     fun goTab(r: String) = nav.navigate(r) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -63,24 +80,28 @@ fun ScamSenseApp(vm: AppViewModel = viewModel()) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                Tab.entries.forEach { tab ->
-                    val selected = route == tab.route || (route == RESULT && tab == Tab.SCAN)
-                    val s by animateFloatAsState(
-                        if (selected) 1.2f else 1f,
-                        spring(Spring.DampingRatioMediumBouncy), label = "tabScale"
-                    )
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { goTab(tab.route) },
-                        icon = { Icon(tab.icon, tab.label, Modifier.scale(s)) },
-                        label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary
+            Column {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outline))
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    tonalElevation = 0.dp
+                ) {
+                    Tab.entries.forEach { tab ->
+                        val selected = route == tab.route || (route == RESULT && tab == Tab.SCAN)
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { goTab(tab.route) },
+                            icon = { Icon(tab.icon, tab.label) },
+                            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = Color.Transparent,
+                                selectedIconColor = MaterialTheme.colorScheme.onBackground,
+                                selectedTextColor = MaterialTheme.colorScheme.onBackground,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         )
-                    )
+                    }
                 }
             }
         }
@@ -89,10 +110,10 @@ fun ScamSenseApp(vm: AppViewModel = viewModel()) {
             navController = nav,
             startDestination = Tab.HOME.route,
             modifier = Modifier.padding(padding),
-            enterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) { it / 10 } },
-            exitTransition = { fadeOut(tween(200)) },
-            popEnterTransition = { fadeIn(tween(300)) },
-            popExitTransition = { fadeOut(tween(200)) }
+            enterTransition = { fadeIn(tween(200)) },
+            exitTransition = { fadeOut(tween(150)) },
+            popEnterTransition = { fadeIn(tween(200)) },
+            popExitTransition = { fadeOut(tween(150)) }
         ) {
             composable(Tab.HOME.route) {
                 HomeScreen(vm,

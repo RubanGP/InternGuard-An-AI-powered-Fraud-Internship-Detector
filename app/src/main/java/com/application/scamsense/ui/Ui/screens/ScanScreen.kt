@@ -30,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.unit.dp
 import com.application.scamsense.ui.Ui.AppViewModel
-import com.application.scamsense.ui.Ui.components.GradientButton
+import com.application.scamsense.ui.Ui.components.PrimaryButton
 import com.application.scamsense.ui.Ui.components.ScreenHeader
 import com.application.scamsense.ui.Ui.components.SoftButton
 
@@ -61,7 +61,7 @@ fun ScanScreen(vm: AppViewModel, onResult: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             minLines = 7,
             maxLines = 12,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(12.dp),
             placeholder = { Text("Paste the message here...") },
             isError = vm.scanError != null,
             supportingText = { Text("${text.length} characters") }
@@ -83,7 +83,7 @@ fun ScanScreen(vm: AppViewModel, onResult: () -> Unit) {
 
         SoftButton("Try a demo message", { text = SAMPLE; vm.clearScanError() }, Modifier.fillMaxWidth())
 
-        GradientButton(
+        PrimaryButton(
             text = if (vm.isAnalysing) "Analysing..." else "Analyse",
             onClick = { vm.analyse(text, onResult) },
             modifier = Modifier.fillMaxWidth(),

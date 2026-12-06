@@ -1,23 +1,26 @@
 package com.application.scamsense.ui.Ui.screens
 
-
-
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,15 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.application.scamsense.ui.Ui.AppViewModel
-import com.application.scamsense.ui.Ui.components.AppCard
-import com.application.scamsense.ui.Ui.components.GradientButton
-import com.application.scamsense.ui.Ui.components.RiskBadge
+import com.application.scamsense.ui.Ui.components.HairlineDivider
+import com.application.scamsense.ui.Ui.components.PrimaryButton
 import com.application.scamsense.ui.Ui.components.RiskGauge
+import com.application.scamsense.ui.Ui.components.SectionLabel
 import com.application.scamsense.ui.Ui.components.SoftButton
-import com.application.scamsense.ui.Ui.components.StaggeredEntrance
+import com.application.scamsense.ui.Ui.theme.MonoSmall
 import com.application.scamsense.ui.theme.Amber
 import com.application.scamsense.ui.theme.Rose
 
@@ -62,76 +64,84 @@ fun ResultScreen(vm: AppViewModel, onBack: () -> Unit) {
         return
     }
     var showReport by remember { mutableStateOf(false) }
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Filled.ArrowBack, "Back") }
             Text("Result", style = MaterialTheme.typography.titleLarge)
         }
 
-        RiskGauge(result.riskScore, result.riskLevel)
-        RiskBadge(result.riskLevel)
-        Text(result.classification, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        Text(
-            "Verify independently. This is a risk indicator, not proof.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SectionLabel(
+                if (result.source == "alert") "Alert from ${result.appName ?: "a notification"}"
+                else "Pasted message"
+            )
+            RiskGauge(result.riskScore, result.riskLevel)
+        }
 
-        StaggeredEntrance(0) {
-            AppCard(Modifier.fillMaxWidth()) {
-                Text("Why this result", style = MaterialTheme.typography.titleMedium)
-                Text(result.explanation, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(result.classification, style = MaterialTheme.typography.headlineMedium)
+            Text(
+                "Verify independently. This is a risk indicator, not proof.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = dim
+            )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionLabel("Why")
+            Text(result.explanation, style = MaterialTheme.typography.bodyMedium)
         }
 
         if (result.indicators.isNotEmpty()) {
-            Text("Suspicious indicators", style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
-            result.indicators.forEachIndexed { i, ind ->
-                StaggeredEntrance(i + 1) {
-                    AppCard(Modifier.fillMaxWidth()) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Icon(Icons.Filled.Warning, null, tint = Amber, modifier = Modifier.size(22.dp))
-                            Column {
-                                Text(ind.title, style = MaterialTheme.typography.titleMedium)
-                                Text(ind.explanation, style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+            Column {
+                SectionLabel("Warning signs", Modifier.padding(bottom = 8.dp))
+                result.indicators.forEach { ind ->
+                    HairlineDivider()
+                    Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Box(Modifier.padding(top = 7.dp).size(6.dp).background(Amber, CircleShape))
+                        Column {
+                            Text(ind.title, style = MaterialTheme.typography.titleMedium)
+                            Text(ind.explanation, style = MaterialTheme.typography.bodyMedium, color = dim)
                         }
                     }
                 }
+                HairlineDivider()
             }
         }
 
-        StaggeredEntrance(result.indicators.size + 1) {
-            AppCard(Modifier.fillMaxWidth()) {
-                Text("Suggested next steps", style = MaterialTheme.typography.titleMedium)
-                result.nextSteps.forEach {
-                    Text("•  $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+        Column {
+            SectionLabel("What to do")
+            result.nextSteps.forEachIndexed { i, step ->
+                Row(Modifier.padding(top = 10.dp)) {
+                    Text("${i + 1}", style = MonoSmall, color = dim, modifier = Modifier.width(24.dp).padding(top = 3.dp))
+                    Text(step, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
 
-        GradientButton(
-            text = if (vm.currentSaved) "Saved to history" else "Save to history",
-            onClick = { vm.saveCurrent() },
-            modifier = Modifier.fillMaxWidth(),
-            icon = if (vm.currentSaved) Icons.Filled.Check else Icons.Filled.Save,
-            enabled = !vm.currentSaved
-        )
-        SoftButton(
-            text = if (vm.currentReported) "Reported" else "Report as suspected scam",
-            onClick = { showReport = true },
-            modifier = Modifier.fillMaxWidth(),
-            icon = Icons.Filled.Flag,
-            tint = Rose,
-            enabled = !vm.currentReported
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            PrimaryButton(
+                text = if (vm.currentSaved) "Saved to history" else "Save to history",
+                onClick = { vm.saveCurrent() },
+                modifier = Modifier.fillMaxWidth(),
+                icon = if (vm.currentSaved) Icons.Filled.Check else Icons.Filled.Save,
+                enabled = !vm.currentSaved
+            )
+            SoftButton(
+                text = if (vm.currentReported) "Reported" else "Report as suspected scam",
+                onClick = { showReport = true },
+                modifier = Modifier.fillMaxWidth(),
+                icon = Icons.Filled.Flag,
+                tint = Rose,
+                enabled = !vm.currentReported
+            )
+        }
+        Spacer(Modifier.height(8.dp))
     }
 
     if (showReport) {

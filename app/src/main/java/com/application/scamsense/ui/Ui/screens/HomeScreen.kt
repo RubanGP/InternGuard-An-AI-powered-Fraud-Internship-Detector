@@ -1,9 +1,8 @@
 package com.application.scamsense.ui.Ui.screens
 
-
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,29 +14,27 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.application.scamsense.AccessHelper
+import com.application.scamsense.OnResume
 import com.application.scamsense.ui.Ui.AppViewModel
-import com.application.scamsense.ui.Ui.components.AppCard
-import com.application.scamsense.ui.Ui.components.GradientButton
-import com.application.scamsense.ui.Ui.components.PulsingShield
+import com.application.scamsense.ui.Ui.components.HairlineDivider
+import com.application.scamsense.ui.Ui.components.ListRow
+import com.application.scamsense.ui.Ui.components.LogoMark
+import com.application.scamsense.ui.Ui.components.PrimaryButton
+import com.application.scamsense.ui.Ui.components.SectionLabel
 import com.application.scamsense.ui.Ui.components.SoftButton
 import com.application.scamsense.ui.Ui.components.StaggeredEntrance
+import com.application.scamsense.ui.theme.Amber
 import com.application.scamsense.ui.theme.Mint
-import com.application.scamsense.SetupChecklist
+import com.application.scamsense.ui.theme.Rose
 
 @Composable
 fun HomeScreen(
@@ -47,88 +44,120 @@ fun HomeScreen(
     onReports: () -> Unit,
     onSettings: () -> Unit
 ) {
+    val context = LocalContext.current
+    OnResume { vm.refreshStatus() }
+
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    val (headline, detail, tone) = when {
+        !vm.listenerEnabled -> Triple(
+            "Needs setup",
+            "Turn on notification access so ScamSense can check new messages.", Rose
+        )
+        vm.paused -> Triple("Paused", "New messages are not being checked.", Amber)
+        !vm.alertsAllowed -> Triple(
+            "Alerts are off",
+            "Messages are checked, but you will not see warnings until you allow alerts.", Amber
+        )
+        else -> Triple(
+            "Protected",
+            "New messages from the apps you chose are checked on this phone.", Mint
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-
+            .padding(horizontal = 20.dp, vertical = 24.dp)
     ) {
         StaggeredEntrance(0) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                PulsingShield()
-                Spacer(Modifier.height(12.dp))
-                Text("InternGuard", style = MaterialTheme.typography.displayMedium)
+            Column {
+                LogoMark()
+                Spacer(Modifier.height(16.dp))
+                Text("ScamSense", style = MaterialTheme.typography.displayMedium)
                 Text(
-                    "Check internship offers and recruiter messages for scam warning signs before you pay or share anything.",
+                    "Checks internship and recruiter messages for scam warning signs, on this phone.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
+                    color = dim,
                     modifier = Modifier.padding(top = 6.dp)
                 )
             }
         }
 
+        Spacer(Modifier.height(32.dp))
+
         StaggeredEntrance(1) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                MonitoringChip(vm.monitoringEnabled)
-            }
-        }
-
-        StaggeredEntrance(index = 2){
-            SetupChecklist(modifier = Modifier.padding(16.dp))
-        }
-
-        StaggeredEntrance(2) {
-            GradientButton("Scan a message", onScan, Modifier.fillMaxWidth(), icon = Icons.Filled.Search)
-        }
-
-        StaggeredEntrance(3) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                SoftButton("History", onHistory, Modifier.weight(1f), Icons.Filled.History)
-                SoftButton("Reported", onReports, Modifier.weight(1f), Icons.Filled.Flag)
-            }
-        }
-
-        StaggeredEntrance(4) {
-            AppCard(Modifier.fillMaxWidth(), onClick = onSettings) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.primary)
-                    Column {
-                        Text("Privacy & settings", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "In this version, analysis runs on your device. Tap to manage what is saved.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+            Column {
+                SectionLabel("Status")
+                Row(
+                    Modifier.padding(top = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(Modifier.size(10.dp).background(tone, CircleShape))
+                    Text(headline, style = MaterialTheme.typography.titleLarge)
+                }
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = dim,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                if (!vm.listenerEnabled) {
+                    SoftButton(
+                        "Turn on notification access",
+                        { AccessHelper.openNotificationAccess(context) },
+                        Modifier.fillMaxWidth().padding(top = 14.dp)
+                    )
+                }
+                if (vm.listenerEnabled && !vm.alertsAllowed) {
+                    SoftButton(
+                        "Allow alerts",
+                        { AccessHelper.openAlertSettings(context) },
+                        Modifier.fillMaxWidth().padding(top = 14.dp)
+                    )
                 }
             }
         }
-    }
-}
 
-@Composable
-private fun MonitoringChip(enabled: Boolean) {
-    val dot by animateColorAsState(
-        if (enabled) Mint else MaterialTheme.colorScheme.onSurfaceVariant, label = "dot"
-    )
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Spacer(Modifier
-            .size(10.dp)
-            .background(dot, CircleShape))
-        Text(
-            "Notification monitoring: ${if (enabled) "On" else "Off"}",
-            style = MaterialTheme.typography.labelSmall
-        )
+        Spacer(Modifier.height(24.dp))
+
+        StaggeredEntrance(2) {
+            PrimaryButton("Check a message", onScan, Modifier.fillMaxWidth())
+        }
+
+        Spacer(Modifier.height(28.dp))
+
+        StaggeredEntrance(3) {
+            Column {
+                HairlineDivider()
+                ListRow(
+                    "History",
+                    onClick = onHistory,
+                    detail = "Alerts and scans you saved",
+                    trailing = vm.history.size.toString()
+                )
+                HairlineDivider()
+                ListRow(
+                    "Reported",
+                    onClick = onReports,
+                    detail = "Messages you flagged as suspected scams",
+                    trailing = vm.reports.size.toString()
+                )
+                HairlineDivider()
+                ListRow(
+                    "Privacy and settings",
+                    onClick = onSettings,
+                    detail = "Pause, sensitivity, apps and what is saved"
+                )
+                HairlineDivider()
+                ListRow(
+                    "Keep it running",
+                    onClick = { AccessHelper.openBatterySettings(context) },
+                    detail = "Set battery use to Unrestricted so Android does not stop ScamSense"
+                )
+                HairlineDivider()
+            }
+        }
     }
 }
