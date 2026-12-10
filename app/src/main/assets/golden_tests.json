@@ -29,10 +29,11 @@
     1012,
     102
    ],
-   "scam_prob": 0.00171
+   "cleaned": "Your interview is scheduled for Monday at 10 AM. Please bring your college ID.",
+   "scam_prob": 0.00303
   },
   {
-   "text": "Congratulations! Pay a registration fee of Rs 2,000 to confirm your internship.",
+   "text": "Congratulations! Pay a registration fee of Rs 2000 to confirm your internship.",
    "input_ids": [
     101,
     23156,
@@ -43,9 +44,7 @@
     7408,
     1997,
     12667,
-    1016,
-    1010,
-    2199,
+    2456,
     2000,
     12210,
     2115,
@@ -53,7 +52,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.95613
+   "cleaned": "Congratulations! Pay a registration fee of Rs 2000 to confirm your internship.",
+   "scam_prob": 0.99971
   },
   {
    "text": "Fill this form <URL> and our HR will call you about the payment process.",
@@ -79,7 +79,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.0012
+   "cleaned": "Fill this form and our HR will call you about the payment process.",
+   "scam_prob": 0.0141
   },
   {
    "text": "HR will call you this week. No payment is required from candidates.",
@@ -101,7 +102,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.0015
+   "cleaned": "HR will call you this week. No payment is required from candidates.",
+   "scam_prob": 0.01577
   },
   {
    "text": "Café meeting at 5pm — résumé review. Don't be late!",
@@ -124,7 +126,8 @@
     999,
     102
    ],
-   "scam_prob": 0.02613
+   "cleaned": "Café meeting at 5pm — résumé review. Don't be late!",
+   "scam_prob": 0.00436
   },
   {
    "text": "Interview kal subah 10 baje hai. ID card le aana.",
@@ -148,7 +151,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.00294
+   "cleaned": "Interview kal subah 10 baje hai. ID card le aana.",
+   "scam_prob": 0.00172
   },
   {
    "text": "Naalaiku interview irukku da, 10 mani-ku vandhudu.",
@@ -175,7 +179,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.0077
+   "cleaned": "Naalaiku interview irukku da, 10 mani-ku vandhudu.",
+   "scam_prob": 0.00254
   },
   {
    "text": "✅ Slots reopened! ⚠️ First come first serve 🔗 <URL>",
@@ -197,7 +202,8 @@
     1028,
     102
    ],
-   "scam_prob": 0.99921
+   "cleaned": "✅ Slots reopened! ⚠️ First come first serve 🔗",
+   "scam_prob": 0.99903
   },
   {
    "text": "Stipend of ₹15,000/month; offer letter attached (PDF).",
@@ -223,7 +229,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.99807
+   "cleaned": "Stipend of ₹15,000/month; offer letter attached (PDF).",
+   "scam_prob": 0.00828
   },
   {
    "text": "OTP 482913 is valid for 10 minutes. Do not share it.",
@@ -247,7 +254,8 @@
     1012,
     102
    ],
-   "scam_prob": 0.99637
+   "cleaned": "OTP 482913 is valid for 10 minutes. Do not share it.",
+   "scam_prob": 0.0032
   },
   {
    "text": "URGENT!!! WIN A FREE INTERNSHIP NOW",
@@ -264,7 +272,8 @@
     2085,
     102
    ],
-   "scam_prob": 0.02211
+   "cleaned": "URGENT!!! WIN A FREE INTERNSHIP NOW",
+   "scam_prob": 0.9906
   },
   {
    "text": "ok",
@@ -273,7 +282,8 @@
     7929,
     102
    ],
-   "scam_prob": 0.0014
+   "cleaned": "ok",
+   "scam_prob": 0.0
   },
   {
    "text": "Dear Student, please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. ",
@@ -535,7 +545,149 @@
     3531,
     102
    ],
-   "scam_prob": 0.98103
+   "cleaned": "Dear Student, please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot. please check the placement notice and confirm your slot.",
+   "scam_prob": 0.86517
+  },
+  {
+   "text": "Watch this lecture before Monday's class https://www.youtube.com/watch?v=Ab12Cd34Ef5",
+   "input_ids": [
+    101,
+    3422,
+    2023,
+    8835,
+    2077,
+    6928,
+    1005,
+    1055,
+    2465,
+    16770,
+    1024,
+    1013,
+    1013,
+    7479,
+    1012,
+    7858,
+    1012,
+    4012,
+    1013,
+    3422,
+    1029,
+    1058,
+    1027,
+    11113,
+    12521,
+    19797,
+    22022,
+    12879,
+    2629,
+    102
+   ],
+   "cleaned": "Watch this lecture before Monday's class",
+   "scam_prob": 0.00299
+  },
+  {
+   "text": "Email me at someone@example.com or call 9876543210 for details about the internship.",
+   "input_ids": [
+    101,
+    10373,
+    2033,
+    2012,
+    2619,
+    1030,
+    2742,
+    1012,
+    4012,
+    2030,
+    2655,
+    5818,
+    2581,
+    26187,
+    23777,
+    17465,
+    2692,
+    2005,
+    4751,
+    2055,
+    1996,
+    22676,
+    1012,
+    102
+   ],
+   "cleaned": "Email me at or call for details about the internship.",
+   "scam_prob": 0.0049
+  },
+  {
+   "text": "Join at meet.google.com/abc-defg-hij at 5 p.m. for the project review.",
+   "input_ids": [
+    101,
+    3693,
+    2012,
+    3113,
+    1012,
+    8224,
+    1012,
+    4012,
+    1013,
+    5925,
+    1011,
+    13366,
+    2290,
+    1011,
+    7632,
+    3501,
+    2012,
+    1019,
+    1052,
+    1012,
+    1049,
+    1012,
+    2005,
+    1996,
+    2622,
+    3319,
+    1012,
+    102
+   ],
+   "cleaned": "Join at at 5 p.m. for the project review.",
+   "scam_prob": 0.00214
+  },
+  {
+   "text": "Pay Rs 10,000 to receive your stipend. Send the screenshot on wa.me/919876543210",
+   "input_ids": [
+    101,
+    3477,
+    12667,
+    2184,
+    1010,
+    2199,
+    2000,
+    4374,
+    2115,
+    2358,
+    15457,
+    4859,
+    1012,
+    4604,
+    1996,
+    12117,
+    12326,
+    2006,
+    11333,
+    1012,
+    2033,
+    1013,
+    6205,
+    2683,
+    2620,
+    2581,
+    26187,
+    23777,
+    17465,
+    2692,
+    102
+   ],
+   "cleaned": "Pay Rs 10,000 to receive your stipend. Send the screenshot on",
+   "scam_prob": 0.99969
   }
  ]
 }

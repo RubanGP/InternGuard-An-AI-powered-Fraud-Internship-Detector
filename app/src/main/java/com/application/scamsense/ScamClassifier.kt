@@ -7,6 +7,7 @@ import android.content.Context
 import java.io.File
 import java.nio.LongBuffer
 import kotlin.math.exp
+import com.application.scamsense.TextCleaner
 
 /**
  * Runs the scam model fully offline.
@@ -49,6 +50,8 @@ class ScamClassifier(context: Context) : AutoCloseable {
     @Suppress("UNCHECKED_CAST")
     fun scamProbability(text: String): Float {
         val ids = tokenizer.encode(text)
+        val cleaned = TextCleaner.clean(text)
+        if (cleaned.length < 5) return 0f
         val mask = LongArray(ids.size) { 1L }
         val shape = longArrayOf(1, ids.size.toLong())
 
@@ -73,7 +76,7 @@ class ScamClassifier(context: Context) : AutoCloseable {
     companion object {
         private const val MODEL_FILE = "scam_model.onnx"
         private const val VOCAB_FILE = "vocab.txt"
-        private const val MODEL_VERSION = "v2"
+        private const val MODEL_VERSION = "v3"
         private const val MAX_LENGTH = 256
     }
 }
