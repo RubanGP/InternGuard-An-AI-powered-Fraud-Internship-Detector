@@ -1,3 +1,4 @@
 app/src/main/assets/scam_model.onnx filter=lfs diff=lfs merge=lfs -text
 scam_model.onnx filter=lfs diff=lfs merge=lfs -text
+C:/Users/ruban/Desktop/Scam[[:space:]]Sense/app/src/main/assets/scam_model.onnx filter=lfs diff=lfs merge=lfs -text
 *.onnx filter=lfs diff=lfs merge=lfs -text
